@@ -14,7 +14,7 @@ hide:
 ## Getting Started
 
 * [Set up the Tronbyt server](getting-started.md) on your own hardware or a free hosting service.
-* [Configure your devices and apps](tronbyt-manager.md) with Tronbyt Manager.
+* [Configure your devices and apps](tronbyt-manager.md) with Tronbyt Manager or the [Tronbyt iOS app](https://apps.apple.com/us/app/tronbyt/id6804476529).
 * [Build your own pixel-based apps](pixlet/getting-started.md) to display on your Tronbyt.
 * Deploy and run your apps
   * [Publish your app to the world](pixlet/publish/community-apps.md)
