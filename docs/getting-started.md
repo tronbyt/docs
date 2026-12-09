@@ -111,6 +111,52 @@ After generating and downloading the firmware file, use one of these web-based f
 
 Check your device! It should be displaying something now!
 
+### Flash with esptool (command line)
+
+If you prefer the command line, or the web flashers don't work in your browser, you can flash the same firmware file with [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/), Espressif's command line tool. The commands below require esptool v5 or later.
+
+1. Install esptool.
+
+    On macOS with Homebrew:
+
+    ```bash
+    brew install esptool
+    ```
+
+    On other platforms, or if you prefer Python's package manager:
+
+    ```bash
+    pip install esptool
+    ```
+
+2. Connect your device to your computer with a data USB cable and find its serial port:
+
+    - macOS: run `ls /dev/cu.usb*`. The port looks like `/dev/cu.usbserial-1440` or `/dev/cu.usbmodem1101`.
+    - Linux: run `ls /dev/ttyUSB* /dev/ttyACM*`. The port looks like `/dev/ttyUSB0` or `/dev/ttyACM0`.
+    - Windows: look under "Ports (COM & LPT)" in Device Manager. The port looks like `COM3`.
+
+    If no port shows up, you may need to install a serial driver. See the note under [Initial flash (USB)](#initial-flash-usb).
+
+3. Write the firmware file to address `0x0`, replacing the port and file name with your own:
+
+    ```bash
+    esptool --port /dev/cu.usbserial-1440 write-flash 0x0 firmware_tidbyt_gen1_cfb4bf45.bin
+    ```
+
+4. Reboot the device if it doesn't restart automatically.
+
+!!! warning
+
+    If you are changing WiFi credentials or the image URL on a previously flashed device, erase the flash before step 3. Otherwise the old settings stored on the device will be used instead of the new ones.
+
+    ```bash
+    esptool --port /dev/cu.usbserial-1440 erase-flash
+    ```
+
+!!! tip
+
+    If esptool fails to connect to a Tidbyt Gen 1, see [Error when trying to flash new firmware](device-notes.md#error-when-trying-to-flash-new-firmware).
+
 ### Update firmware (OTA)
 
 If your device is already running Tronbyt firmware, you can update it over the air. Click "Edit Device" on the Home screen and scroll to the "Firmware Update" section.
