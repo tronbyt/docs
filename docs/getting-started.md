@@ -81,6 +81,10 @@ Log in to your Tronbyt server with the username/password `Admin`/`password`.
 <!-- These steps are also shown on the server's firmware page. Keep them in sync with
 web/templates/partials/firmware_usb_flash_bundle.html in https://github.com/tronbyt/server. -->
 
+!!! tip
+
+    If you have a Tidbyt Gen 1 and want to keep a copy of the original firmware, [back it up](device-notes.md#backing-up-the-original-firmware) before flashing.
+
 After generating and downloading the firmware file, use one of these web-based flashers:
 
 - [Espressif Web Flasher](https://espressif.github.io/esptool-js/)
