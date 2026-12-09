@@ -40,7 +40,8 @@ go build -o tronbyt-server ./cmd/server
 
 ### Cloud hosting
 
-You can also deploy to [Railway](https://railway.com/deploy/tronbyt) instead of self-hosting.
+- [Deploy on Railway](https://railway.com/deploy/tronbyt)
+- [Deploy on Weeny Cloud](https://weeny.cloud/recipes/tronbyt-server)
 
 ### Accessing the server
 
