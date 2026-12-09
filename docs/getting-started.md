@@ -78,17 +78,25 @@ Log in to your Tronbyt server with the username/password `Admin`/`password`.
 
 ### Initial flash (USB)
 
-After generating and downloading the firmware file:
+<!-- These steps are also shown on the server's firmware page. Keep them in sync with
+web/templates/partials/firmware_usb_flash_bundle.html in https://github.com/tronbyt/server. -->
+
+After generating and downloading the firmware file, use one of these web-based flashers:
+
+- [Espressif Web Flasher](https://espressif.github.io/esptool-js/)
+- [ESPConnect Web Flasher](https://thelastoutpostworkshop.github.io/ESPConnect/)
 
 1. Connect your device to your computer with a data USB cable
-2. Open one of these web-based flashers in Chrome or Edge:
-    - [Espressif Web Flasher](https://espressif.github.io/esptool-js/)
-    - [ESPConnect Web Flasher](https://thelastoutpostworkshop.github.io/ESPConnect/)
+2. Open one of the web flashers above in Chrome or Edge
 3. Click Connect and select your device's serial port
 4. Click Flash Tools if needed
 5. Set the flash address to `0x0`
 6. Select your downloaded firmware file and click Program/Flash
 7. Reboot the device if it doesn't restart automatically
+
+!!! warning
+
+    If you are changing WiFi credentials or the image URL on a previously flashed device, select "Full Erase" or "Erase All Flash" before flashing. Otherwise the old settings stored on the device will be used instead of the new ones.
 
 !!! note
 
