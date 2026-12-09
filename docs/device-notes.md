@@ -81,6 +81,50 @@ The firmware has a rudimentary WiFi config portal page that can be accessed by j
 
 ## Tidbyt Gen 1 Devices
 
+### Backing up the original firmware
+
+Before flashing Tronbyt firmware for the first time, you can save a copy of the original Tidbyt firmware so it can be restored later.
+
+!!! warning
+
+    These steps have only been tested on the Tidbyt Gen 1. They may not work on other devices.
+
+#### Install esptool and find the serial port
+
+Follow steps 1 and 2 of [Flash with esptool (command line)](getting-started.md#flash-with-esptool-command-line) to install esptool, connect the Tidbyt and find its serial port. The commands below require esptool v5 or later.
+
+Check that esptool can talk to the device, replacing the port with your own:
+
+```bash
+esptool --chip esp32 --port /dev/cu.usbserial-1440 --baud 115200 chip-id
+```
+
+If this fails to connect, see [Error when trying to flash new firmware](#error-when-trying-to-flash-new-firmware).
+
+#### Back up the firmware
+
+Read the entire flash into a file:
+
+```bash
+esptool --chip esp32 --port /dev/cu.usbserial-1440 --baud 115200 read-flash 0 ALL tidbyt-gen1-backup.bin
+```
+
+This can take ten minutes or more. Leave the device connected until esptool reports that it has finished.
+
+!!! note
+
+    Higher baud rates such as `460800` or `921600` may fail on the Tidbyt Gen 1. Stick with `115200` if the read does not start or stops partway through.
+
+Keep `tidbyt-gen1-backup.bin` somewhere safe. It contains the WiFi credentials stored on the device, so don't share it.
+
+#### Restore the original firmware
+
+To return the device to the firmware you backed up, write the file back starting at address `0`:
+
+```bash
+esptool --chip esp32 --port /dev/cu.usbserial-1440 --baud 115200 write-flash 0 tidbyt-gen1-backup.bin
+```
+
 ### Troubleshooting
 
 #### Error when trying to flash new firmware
