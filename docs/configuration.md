@@ -35,7 +35,7 @@ The server can be configured via environment variables or a `.env` file.
 | Variable | Description | Default |
 | --- | --- | --- |
 | `SYSTEM_APPS_REPO` | Git repository URL for system apps | `https://github.com/tronbyt/apps.git` |
-| `SYSTEM_APPS_AUTO_REFRESH` | Automatically update the system apps every 12 hours. Once an admin changes the "Automatic Updates" setting in the web interface, that setting is used instead | `false` |
+| `SYSTEM_APPS_AUTO_REFRESH` | Automatically update the system apps every 12 hours. Once an admin changes the "Automatic Updates" setting in the web interface, that setting is used instead | `true` |
 | `GITHUB_TOKEN` | GitHub token for private app repositories | |
 
 ## HTTPS (TLS)

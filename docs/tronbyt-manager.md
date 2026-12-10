@@ -51,7 +51,7 @@ Default is <https://github.com/tronbyt/apps>.
 
 Refresh will refresh the app listings and code for the apps that are currently deployed.
 
-**Automatic updates**: Under "Automatic Updates", tick "Automatically update system apps every 12 hours" to keep the system apps up to date without clicking Refresh.
+**Automatic updates**: The system apps update themselves every 12 hours, so you don't need to click Refresh. To stop this, untick "Automatically update system apps every 12 hours" under "Automatic Updates".
 New apps then appear in the app listings within 12 hours of being added to the repo.
 Updates can change or break apps already installed on your devices.
 
